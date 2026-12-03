@@ -8,3 +8,7 @@
   yum:
     name: "{{ remi_repo_url }}"
     state: present
+  register: result
+  until: result is succeeded
+  retries: 5
+  delay: 10
